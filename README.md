@@ -230,3 +230,38 @@ Agrega aquí tus capturas de pantalla del despliegue:
 - Docker Inc. (2024). [Docker Documentation](https://docs.docker.com/)  
 - Amazon Web Services (2024). [Amazon EC2 Documentation](https://aws.amazon.com/ec2/)  
 - Newman, S. (2021). *Building Microservices: Designing Fine-Grained Systems*. O’Reilly Media.  
+
+graph TD
+    A[👩‍💻 Usuario] -->|Petición HTTP| B[🌐 Frontend - React]
+    B -->|Solicitud API (fetch/axios)| C[⚙️ Backend - Node.js / Express]
+    C -->|Consulta / Inserción| D[(🗄️ Base de Datos - MongoDB)]
+    D -->|Respuesta JSON| C
+    C -->|Respuesta API| B
+    B -->|Renderiza Vista| A
+
+    subgraph Contenedores Docker
+        B
+        C
+        D
+    end
+
+    subgraph Docker Compose
+        B
+        C
+        D
+    end
+
+
+sequenceDiagram
+    participant U as 👩‍💻 Usuario
+    participant F as 🌐 Frontend (React)
+    participant B as ⚙️ Backend (Node.js / Express)
+    participant DB as 🗄️ MongoDB
+
+    U->>F: Ingresa desde navegador (localhost:3000)
+    F->>B: Envía solicitud HTTP (GET/POST)
+    B->>DB: Ejecuta consulta o inserción de datos
+    DB-->>B: Retorna resultado en JSON
+    B-->>F: Devuelve respuesta API
+    F-->>U: Muestra los datos actualizados en la interfaz
+
